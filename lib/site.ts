@@ -27,5 +27,6 @@ export const siteConfig = {
   ],
   ogImage:
     'https://images.unsplash.com/photo-1588598198321-9735fd788054?w=1200&h=630&fit=crop&q=80',
+  logo: '/logo.png',
   twitterHandle: '@lankarides',
 }

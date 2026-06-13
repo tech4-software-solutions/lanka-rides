@@ -1,8 +1,10 @@
 'use client'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePathname, useRouter } from 'next/navigation'
 import { Car, MapPin, Star, Inbox, LayoutDashboard, LogOut, Menu, X, BarChart3 } from 'lucide-react'
+import { siteConfig } from '@/lib/site'
 
 const nav = [
   { label: 'Dashboard', href: '/admin', icon: LayoutDashboard },
@@ -36,10 +38,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl shadow-xl p-8 w-full max-w-sm">
         <div className="text-center mb-6">
-          <div className="w-14 h-14 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-3">
-            <Car className="w-7 h-7 text-green-600" />
-          </div>
-          <h1 className="font-bold text-xl">Lanka Rides Admin</h1>
+          <Image
+            src={siteConfig.logo}
+            alt={siteConfig.name}
+            width={160}
+            height={56}
+            className="h-14 w-auto object-contain mx-auto mb-3"
+          />
+          <h1 className="font-bold text-xl">Admin</h1>
           <p className="text-gray-500 text-sm mt-1">Enter your admin password</p>
         </div>
         <input type="password" placeholder="Password" value={pw}
@@ -62,12 +68,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}>
         <div className="p-5 border-b border-gray-100">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-green-500 rounded-lg flex items-center justify-center">
-              <Car className="w-4 h-4 text-white" />
-            </div>
-            <span className="font-bold text-green-700">Lanka Rides</span>
+            <Image
+              src={siteConfig.logo}
+              alt={siteConfig.name}
+              width={120}
+              height={40}
+              className="h-9 w-auto object-contain"
+            />
           </div>
-          <div className="text-xs text-gray-400 mt-1 ml-10">Admin Panel</div>
+          <div className="text-xs text-gray-400 mt-1">Admin Panel</div>
         </div>
 
         <nav className="flex-1 p-4 space-y-1">

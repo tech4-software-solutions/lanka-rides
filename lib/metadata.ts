@@ -20,6 +20,10 @@ export const rootMetadata: Metadata = {
   alternates: {
     canonical: '/',
   },
+  icons: {
+    icon: siteConfig.logo,
+    apple: siteConfig.logo,
+  },
   openGraph: {
     type: 'website',
     locale: siteConfig.locale,

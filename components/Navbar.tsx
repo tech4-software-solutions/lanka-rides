@@ -1,8 +1,10 @@
 'use client'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { Menu, X, Car, Phone } from 'lucide-react'
+import Image from 'next/image'
+import { Menu, X, Phone } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { siteConfig } from '@/lib/site'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -32,14 +34,15 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2">
-          <div className={`p-2 rounded-xl transition-colors ${scrolled ? 'bg-green-500' : 'bg-white/20'}`}>
-            <Car className={`w-5 h-5 ${scrolled ? 'text-white' : 'text-white'}`} />
-          </div>
-          <span className={`font-display font-bold text-xl tracking-tight transition-colors
-            ${scrolled ? 'text-green-700' : 'text-white'}`}>
-            Lanka Rides
-          </span>
+        <Link href="/" className="flex items-center">
+          <Image
+            src={siteConfig.logo}
+            alt={siteConfig.name}
+            width={140}
+            height={48}
+            className="h-10 sm:h-11 w-auto object-contain"
+            priority
+          />
         </Link>
 
         {/* Desktop links */}

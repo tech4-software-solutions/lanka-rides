@@ -19,7 +19,7 @@ export default function JsonLd() {
         name: siteConfig.name,
         description: siteConfig.description,
         url: siteConfig.url,
-        image: siteConfig.ogImage,
+        image: `${siteConfig.url}${siteConfig.logo}`,
         telephone: siteConfig.phoneE164,
         email: siteConfig.email,
         priceRange: '$$',
